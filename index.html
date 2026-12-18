@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#0f1a17">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="صحتي بالليبي">
+<title>صحتي بالليبي</title>
+<link id="pwa-manifest" rel="manifest" href="manifest.json">
+<link id="pwa-icon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%232fbf8f'/%3E%3Cpath fill='%2304140e' d='M224 128h64v96h96v64h-96v96h-64v-96h-96v-64h96z'/%3E%3C/svg%3E">
+<link id="apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%232fbf8f'/%3E%3Cpath fill='%2304140e' d='M224 128h64v96h96v64h-96v96h-64v-96h-96v-64h96z'/%3E%3C/svg%3E">
+<script>
+/* ===== إعدادات صاحب التطبيق: عبّي السطرين فقط (الرابط + مفتاح publishable). ممنوع وضع أي مفتاح سري هنا ===== */
+window.APP_CONFIG = {
+  url: 'https://pfwjwfifepbrcshysulb.supabase.co',
+  key: 'sb_publishable_7YU0G_bC5LFbA-9ZXqF7ng_191nQrO5'
+};
+
+/* إعداد Manifest مدمج تلقائياً إذا لم يُرفع ملف manifest.json خارجي */
+(function initInlineManifest() {
+  try {
+    const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%232fbf8f'/%3E%3Cpath fill='%2304140e' d='M224 128h64v96h96v64h-96v96h-64v-96h-96v-64h96z'/%3E%3C/svg%3E";
+    const manifest = {
+      name: 'صحتي بالليبي',
+      short_name: 'صحتي',
+      start_url: './',
+      scope: './',
+      display: 'standalone',
+      background_color: '#0f1a17',
+      theme_color: '#0f1a17',
+      dir: 'rtl',
+      lang: 'ar',
+      icons: [
+        { src: iconSvg, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+        { src: iconSvg, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+      ]
+    };
+    const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+    const url = URL.createObjectURL(blob);
+    const el = document.getElementById('pwa-manifest');
+    if (el) el.setAttribute('href', url);
+  } catch {}
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<style>
+:root{--bg:#0f1a17;--panel:#14231f;--card:#1a2d28;--line:#28423a;--text:#eef5f2;--mute:#91aaa1;--accent:#2fbf8f;--gold:#d9b44a}
+@media(prefers-color-scheme:light){:root{--bg:#f7faf9;--panel:#eef4f2;--card:#fff;--line:#d8e5e0;--text:#10201b;--mute:#5c736b;--accent:#0c8a63}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:system-ui,'Noto Naskh Arabic',sans-serif;font-size:16px;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+.hidden{display:none!important}
+.btn{padding:.75rem 1rem;border-radius:12px;border:1px solid var(--line);background:var(--card);width:100%}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#04140e;font-weight:700}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.7rem .85rem;width:100%;outline:0}
+#auth{height:100dvh;overflow:auto;display:flex;padding:1.2rem}
+.box{margin:auto;width:100%;max-width:380px;display:flex;flex-direction:column;gap:.7rem;text-align:center}
+.logo{width:64px;height:64px;border-radius:20px;background:var(--accent);color:#04140e;font-size:2.4rem;display:grid;place-items:center;margin:0 auto}
+.link{color:var(--accent);font-size:.9rem}
+.small{font-size:.8rem;color:var(--mute);line-height:1.7}
+#app{height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:.5rem;padding:.55rem .7rem;border-bottom:1px solid var(--line)}
+.icon{min-width:40px;height:40px;border-radius:10px;font-size:1.2rem}
+.seg{flex:1;display:flex;justify-content:center;gap:2px}
+.seg button{padding:.35rem .7rem;border-radius:999px;font-size:.85rem;color:var(--mute)}
+.seg button.on{background:var(--card);color:var(--text);border:1px solid var(--line)}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.wrap{max-width:760px;margin:0 auto;padding:1rem;display:flex;flex-direction:column;gap:1rem}
+.user{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:.6rem .95rem;max-width:88%;white-space:pre-wrap;word-break:break-word}
+.bot{line-height:1.85;word-break:break-word}
+.bot h3{margin:.8rem 0 .2rem;font-size:1.05rem}.bot ul{padding-inline-start:1.3rem}
+.copy{font-size:.8rem;color:var(--mute);margin-top:.3rem}
+.hello{text-align:center;margin-top:18vh;display:flex;flex-direction:column;gap:.7rem}
+.composer{max-width:760px;width:100%;margin:0 auto;padding:.5rem .7rem calc(.6rem + env(safe-area-inset-bottom))}
+.cbox{border:1px solid var(--line);background:var(--card);border-radius:24px;padding:.35rem .5rem;display:flex;align-items:flex-end;gap:.25rem}
+.cbox textarea{border:0;background:none;resize:none;max-height:140px;padding:.55rem .3rem}
+#send{background:var(--accent);color:#04140e;border-radius:50%}
+#send:disabled{opacity:.4}
+#chip{font-size:.8rem;color:var(--gold);padding:0 .8rem .3rem}
+#shade{position:fixed;inset:0;background:#0008;z-index:4}
+aside{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(82vw,310px);background:var(--panel);z-index:5;display:flex;flex-direction:column;gap:.4rem;padding:.8rem;transition:transform .25s;transform:translateX(105%)}
+[dir=ltr] aside{transform:translateX(-105%)}
+aside.open{transform:none!important}
+.nav{text-align:start;padding:.65rem .7rem;border-radius:10px;width:100%}
+.nav:hover,.nav.on{background:var(--card)}
+#convs{flex:1;overflow-y:auto;border-top:1px solid var(--line);padding-top:.4rem}
+.row{display:flex;align-items:center}.row .nav{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem;display:flex;flex-direction:column;gap:.5rem;line-height:1.75}
+.card a{color:var(--accent);font-size:.85rem}
+#toast{position:fixed;top:64px;inset-inline:1rem;margin:auto;max-width:420px;background:var(--card);border:1px solid var(--gold);border-radius:12px;padding:.7rem;text-align:center;z-index:9}
+</style>
+</head>
+<body>
+<section id="auth" class="hidden">
+  <div class="box">
+    <div class="logo">+</div>
+    <h1>صحتي بالليبي</h1>
+    <p class="small">مساعدك الصحي بالذكاء الاصطناعي</p>
+    <button class="btn" id="google"><b style="color:#4285F4">G</b>&nbsp; المتابعة بحساب Google</button>
+    <p class="small">أو بالبريد</p>
+    <form id="emailForm" class="box">
+      <input id="name" class="hidden" placeholder="الاسم">
+      <input id="email" type="email" placeholder="البريد الإلكتروني" required autocomplete="email">
+      <input id="pass" type="password" placeholder="كلمة المرور (8 أحرف أو أكثر)" minlength="8" required>
+      <button class="btn main" id="submit">دخول</button>
+    </form>
+    <button class="link" id="toggle">ما عنديش حساب — تسجيل جديد</button>
+    <button class="link" id="forgot">نسيت كلمة المرور</button>
+    <p class="small">معلومات للتثقيف ولا تغني عن الطبيب. في الطوارئ توجه لأقرب مستشفى.<br><button class="link" data-privacy>الخصوصية</button></p>
+  </div>
+</section>
+
+<section id="app" class="hidden">
+  <header>
+    <button class="icon" id="menu" aria-label="القائمة">☰</button>
+    <div class="seg" id="langs">
+      <button data-lang="libyan">ليبي</button><button data-lang="msa">فصحى</button><button data-lang="en">English</button>
+    </div>
+    <button class="icon" id="new" aria-label="محادثة جديدة">✚</button>
+  </header>
+  <main id="main"><div class="wrap" id="view"></div></main>
+  <div class="composer" id="composer">
+    <div id="chip" class="hidden"></div>
+    <div class="cbox">
+      <label class="icon" style="display:grid;place-items:center;cursor:pointer">📎<input id="file" type="file" accept="image/png,image/jpeg,image/webp,application/pdf" class="hidden"></label>
+      <textarea id="input" rows="1"></textarea>
+      <button class="icon" id="mic">🎙️</button>
+      <button class="icon" id="send">↑</button>
+    </div>
+  </div>
+  <div id="shade" class="hidden"></div>
+  <aside id="side">
+    <button class="btn main" data-go="new"></button>
+    <button class="nav" data-go="chat"></button>
+    <button class="nav" data-go="reports"></button>
+    <button class="nav" data-go="daily"></button>
+    <button class="nav" data-go="prophetic"></button>
+    <button class="nav" data-go="account"></button>
+    <div id="convs"></div>
+  </aside>
+</section>
+<div id="toast" class="hidden"></div>
+
+<script>
+'use strict';
+const LAB = {
+        hb: { name: 'الهيموغلوبين (Hemoglobin)', unit: 'g/dL', male: [13.5, 17.5], female: [12.0, 15.5], info: 'يعكس قدرة الدم على نقل الأكسجين. انخفاضه قد يشير لفقر الدم وارتفاعه قد يرتبط بالجفاف أو التدخين.' },
+        wbc: { name: 'كريات الدم البيضاء (WBC)', unit: 'x10⁹/L', male: [4.0, 11.0], female: [4.0, 11.0], info: 'مؤشر لخلايا المناعة. ارتفاعها قد يرتبط بعدوى أو التهاب.' },
+        plt: { name: 'الصفائح الدموية (Platelets)', unit: 'x10⁹/L', male: [150, 450], female: [150, 450], info: 'مسؤولة عن تخثر الدم الطبيعي.' },
+        fbs: { name: 'سكر الدم الصائم (Fasting Glucose)', unit: 'mg/dL', male: [70, 99], female: [70, 99], info: 'قياس السكر بعد صيام 8 ساعات. القيم بين 100-125 قد تشير لمقدمات السكري (وفقاً لـ ADA/WHO).' },
+        hba1c: { name: 'السكر التراكمي (HbA1c)', unit: '%', male: [4.0, 5.6], female: [4.0, 5.6], info: 'يعكس متوسط السكر خلال 2-3 أشهر.' },
+        tsh: { name: 'هرمون الغدة الدرقية (TSH)', unit: 'mIU/L', male: [0.4, 4.0], female: [0.4, 4.0], info: 'ينظم عمل الغدة الدرقية.' },
+        chol: { name: 'الكوليسترول الكلي (Total Cholesterol)', unit: 'mg/dL', male: [0, 200], female: [0, 200], info: 'المستوى المرغوب عادة أقل من 200 mg/dL.' },
+        vitd: { name: 'فيتامين د (25-OH Vitamin D)', unit: 'ng/mL', male: [30, 100], female: [30, 100], info: 'مهم لصحة العظام والمناعة.' }
+};
+const ARTICLES = [
+        {
+          id: 'who-sleep',
+          title: 'أهمية النوم الكافي لصحة القلب والمناعة',
+          category: 'النوم',
+          isDaily: true,
+          summary: 'يوصي الخبراء البالغين بالنوم من 7 إلى 9 ساعات يومياً لتعزيز الذاكرة وتنظيم الهرمونات وتقليل مخاطر أمراض القلب.',
+          sourceName: 'CDC — Sleep and Sleep Disorders',
+          sourceUrl: 'https://www.cdc.gov/sleep/about/index.html',
+          date: '2024'
+        },
+        {
+          id: 'who-salt',
+          title: 'تقليل الصوديوم لحماية ضغط الدم',
+          category: 'التغذية',
+          isDaily: false,
+          summary: 'توصي منظمة الصحة العالمية بألا يتجاوز استهلاك البالغين للملح 5 غرامات يومياً (ملعقة صغيرة تقريباً) للوقاية من ارتفاع ضغط الدم.',
+          sourceName: 'World Health Organization (WHO)',
+          sourceUrl: 'https://www.who.int/news-room/fact-sheets/detail/salt-reduction',
+          date: '2023'
+        },
+        {
+          id: 'who-activity',
+          title: 'النشاط البدني الأسبوعي الموصى به',
+          category: 'النشاط البدني',
+          isDaily: false,
+          summary: 'ممارسة 150 دقيقة على الأقل من النشاط الهوائي المعتدل أسبوعياً (مثل المشي السريع) تقلل خطر الأمراض المزمنة وتحسن المزاج.',
+          sourceName: 'WHO — Physical Activity Guidelines',
+          sourceUrl: 'https://www.who.int/news-room/fact-sheets/detail/physical-activity',
+          date: '2024'
+        },
+        {
+          id: 'nhs-hydration',
+          title: 'شرب الماء وترطيب الجسم اليومي',
+          category: 'الوقاية',
+          isDaily: false,
+          summary: 'شرب 6 إلى 8 أكواب من السوائل يومياً يساعد الكلى ويدعم التركيز، وتزيد الحاجة في الطقس الحار أو عند ممارسة الرياضة.',
+          sourceName: 'NHS — Water, drinks and hydration',
+          sourceUrl: 'https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/water-drinks-nutrition/',
+          date: '2023'
+        },
+        {
+          id: 'nih-mental',
+          title: 'إدارة التوتر النفسي المزمن',
+          category: 'الصحة النفسية',
+          isDaily: false,
+          summary: 'التنفس العميق، والنشاط البدني المنتظم، والتواصل الاجتماعي الداعم من الوسائل المثبتة علمياً لتخفيف أثر التوتر على الجسم.',
+          sourceName: 'NIH / NIMH — Caring for Your Mental Health',
+          sourceUrl: 'https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health',
+          date: '2024'
+        }
+];
+const PROPHETIC = [
+        {
+          id: 'pm-honey',
+          title: 'العسل',
+          bookRef: 'زاد المعاد في هدي خير العباد – الجزء الرابع، فصل في هديه ﷺ في شرب العسل',
+          religiousText: 'قال تعالى: ﴿يَخْرُجُ مِن بُطُونِهَا شَرَابٌ مُّخْتَلِفٌ أَلْوَانُهُ فِيهِ شِفَاءٌ لِّلنَّاسِ﴾ [النحل: 69]. وفي الصحيحين حديث الرجل الذي اشتكى بطنه فأمره النبي ﷺ بسقي العسل.',
+          historicalPractice: 'ذكر ابن القيم أن العرب والمسلمين استخدموا العسل في تلطيف المعدة، وتنظيف الجروح، ومشروباً دافئاً مع الماء.',
+          modernEvidence: 'أثبتت مراجعات طبية محكمة (مثل Cochrane وNHS) أن العسل قد يساعد في تهدئة السعال الحاد عند الأطفال فوق عمر السنة والبالغين، وله خصائص مضادة للبكتيريا موضعياً.',
+          caution: 'تنبيه علمي: يُمنع إعطاء العسل للأطفال دون عمر السنة (12 شهراً) لاحتمال خطر التسمم السجقي (Infant Botulism)، كما يجب الحذر لمرضى السكري.'
+        },
+        {
+          id: 'pm-blackseed',
+          title: 'الحبة السوداء (حبة البركة)',
+          bookRef: 'زاد المعاد في هدي خير العباد – الجزء الرابع، فصل في هديه ﷺ في العلاج بالحبة السوداء',
+          religiousText: 'في الصحيحين عن أبي هريرة رضي الله عنه أن النبي ﷺ قال: «إن في الحبة السوداء شفاء من كل داء إلا السام».',
+          historicalPractice: 'وضح ابن القيم أن المقصود بالعموم هنا أنها تنفع في طيف واسع من العلل الباردة والرطبة، وليست وصفة واحدة لكل مرض بمعزل عن التشخيص.',
+          modernEvidence: 'أظهرت دراسات مخبرية وسريرية أولية (منشورة في PubMed) أن مركب الثيموكينون في حبة البركة له خصائص مضادة للأكسدة والالتهاب، لكن الأدلة لا تزال أولية ولا تكفي كعلاج وحيد للأمراض المزمنة.',
+          caution: 'لا يوجد دليل علمي كافٍ يغني به عن الأدوية الموصوفة. قد تتداخل الكميات الكبيرة مع أدوية الضغط أو السكري أو سيولة الدم.'
+        },
+        {
+          id: 'pm-cupping',
+          title: 'الحجامة',
+          bookRef: 'زاد المعاد في هدي خير العباد – الجزء الرابع، فصل في هديه ﷺ في الحجامة',
+          religiousText: 'في صحيح البخاري: «الشفاء في ثلاثة: شربة عسل، وشرطة محجم، وكية نار، وأنهى أمتي عن الكي».',
+          historicalPractice: 'استخدمت الحجامة تاريخياً لتخفيف آلام العضلات والظهر والصداع في أوقات محددة وبشروط نظافة.',
+          modernEvidence: 'تشير أبحاث حديثة (NIH / NCCIH) إلى احتمال وجود فائدة محدودة للحجامة في تخفيف بعض آلام العضلات والرقبة، بينما تبقى الأدلة لأغلب الاستخدامات الأخرى محدودة أو غير حاسمة.',
+          caution: 'علاج بدون دليل كافٍ للأمراض الباطنية الخطيرة. يجب إجراؤها بأدوات معقمة أحادية الاستخدام وتجنبها تماماً لمرضى سيولة الدم أو فقر الدم الشديد.'
+        },
+        {
+          id: 'pm-dates',
+          title: 'التمر والعجوة',
+          bookRef: 'زاد المعاد في هدي خير العباد – الجزء الرابع، باب حفظ الصحة والتغذية بالتمر',
+          religiousText: 'وردت أحاديث صحيحة في فضل التمر والعجوة، منها: «بيت لا تمر فيه جياع أهله» (رواه مسلم).',
+          historicalPractice: 'اعتُمد التمر كمصدر أساسي للطاقة السريعة والألياف في البيئة العربية.',
+          modernEvidence: 'علمياً، التمر غني بالألياف والبوتاسيوم والمغنيسيوم ومضادات الأكسدة، ويدعم صحة الجهاز الهضمي عند تناوله باعتدال.',
+          caution: 'يحتوي على سكريات طبيعية مركزة؛ يجب على مرضى السكري ضبط الكمية بالتنسيق مع الطبيب أو أخصائي التغذية.'
+        }
+];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const md = (s) => esc(s).replace(/^#{1,4}\s*(.*)$/gm, '<h3>$1</h3>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+  .replace(/^\s*[-*•]\s+(.*)$/gm, '<li>$1</li>').replace(/(?:<li>.*<\/li>\n?)+/g, (m) => `<ul>${m.replace(/\n/g, '')}</ul>`).replace(/\n/g, '<br>');
+const T = {
+  ar: { new: '✚ محادثة جديدة', chat: '💬 المحادثة', reports: '🩺 التقارير والتحاليل', daily: '💡 معلومة اليوم', prophetic: '📖 الطب النبوي', account: '👤 حسابي', ph: 'اكتب سؤالك الصحي...', hello: 'أهلاً بيك، شن نقدر نساعدك؟', wait: 'نفكر...', copy: 'نسخ',
+    limit: 'وصلت للحد اليومي، جرب بكرة.', busy: 'الخدمة مزدحمة توا، جرب بعد شوية.', err: 'صار خلل في الاتصال، حاول مرة أخرى.' },
+  en: { new: '✚ New chat', chat: '💬 Chat', reports: '🩺 Lab reports', daily: '💡 Daily insight', prophetic: '📖 Prophetic medicine', account: '👤 Account', ph: 'Ask a health question...', hello: 'Hello, how can I help?', wait: 'Thinking...', copy: 'Copy',
+    limit: 'Daily limit reached. Try again tomorrow.', busy: 'The service is busy. Try again shortly.', err: 'Connection problem. Please try again.' }
+};
+let sb, user, convs = [], current = null, view = 'chat', lang = 'libyan', attachment = null, lastFile = null, busy = false, signup = false, labRows = [];
+try { lang = localStorage.getItem('lang') || 'libyan'; } catch {}
+const t = (k) => T[lang === 'en' ? 'en' : 'ar'][k];
+function toast(m) { $('toast').textContent = m; $('toast').classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').classList.add('hidden'), 3500); }
+
+function setLang(l) {
+  lang = l; try { localStorage.setItem('lang', l); } catch {}
+  document.documentElement.dir = l === 'en' ? 'ltr' : 'rtl';
+  document.documentElement.lang = l === 'en' ? 'en' : 'ar';
+  document.querySelectorAll('[data-lang]').forEach((b) => b.classList.toggle('on', b.dataset.lang === l));
+  document.querySelectorAll('[data-go]').forEach((b) => (b.textContent = t(b.dataset.go)));
+  $('input').placeholder = t('ph');
+  render();
+}
+const drawer = (open) => { $('side').classList.toggle('open', open); $('shade').classList.toggle('hidden', !open); if (open) $('input').blur(); };
+
+// ---------- data ----------
+async function loadConvs() {
+  const { data, error } = await sb.from('conversations').select('id,title,updated_at').order('updated_at', { ascending: false }).limit(100);
+  if (error) return toast(t('err'));
+  convs = data || []; renderConvs();
+}
+function renderConvs() {
+  $('convs').innerHTML = convs.map((c) => `<div class="row"><button class="nav ${current?.id === c.id ? 'on' : ''}" data-conv="${c.id}">${esc(c.title)}</button><button class="icon" data-del="${c.id}" aria-label="حذف">🗑</button></div>`).join('');
+}
+async function openConv(id) {
+  const { data, error } = await sb.from('messages').select('role,content').eq('conversation_id', id).order('created_at');
+  if (error) return toast(t('err'));
+  current = { id, messages: data || [] }; view = 'chat'; drawer(false); render(); renderConvs();
+}
+async function saveMessage(conv, role, content) {
+  const { error } = await sb.from('messages').insert({ conversation_id: conv.id, user_id: user.id, role, content });
+  if (error) toast(t('err'));
+}
+
+// ---------- chat ----------
+async function send(text) {
+  text = (text ?? $('input').value).trim();
+  if (busy || (!text && !attachment)) return;
+  busy = true; $('send').disabled = true;
+  const att = attachment; attachment = null; $('chip').classList.add('hidden');
+  $('input').value = ''; $('input').style.height = 'auto'; $('input').blur();
+  view = 'chat';
+  if (!current) {
+    current = { id: crypto.randomUUID(), messages: [] };
+    const row = { id: current.id, user_id: user.id, title: (text || att.name).slice(0, 40) };
+    const { error } = await sb.from('conversations').insert(row);
+    if (error) toast(t('err'));
+    convs.unshift(row); renderConvs();
+  }
+  const conv = current;
+  const content = att ? `${text || 'اشرحلي هذا الملف'}\n📎 ${att.name}` : text;
+  if (att) la
